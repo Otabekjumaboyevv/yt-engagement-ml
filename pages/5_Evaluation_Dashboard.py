@@ -27,6 +27,9 @@ table = pd.DataFrame({au.NAMES[k]: yp.evaluate(y_test, proba[k], thresholds[k]) 
 
 st.markdown(f"Test set: **{len(te):,} videos from channels never seen in training**, "
             f"{y_test.mean():.0%} high-engagement. Final model (chosen on validation PR-AUC): **{au.NAMES[final]}**.")
+st.caption("The tuned models are re-trained when the app starts. Scores can differ from the notebook in the "
+           "second or third decimal place because the cloud server's numerical libraries differ slightly; "
+           "the report quotes the notebook's results.")
 r = table.loc[au.NAMES[final]]
 k = st.columns(6)
 k[0].metric("ROC-AUC", f"{r['ROC-AUC']:.3f}", delta=f"{r['ROC-AUC'] - 0.5:+.3f} vs chance")
