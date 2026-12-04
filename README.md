@@ -7,7 +7,8 @@ Can we tell, **before a video is published**, whether it will engage its audienc
 videos on the same topic**. Only information a creator controls at upload time is used as input:
 title, description, duration, tags, category, language and upload time.
 
-**Live app:** _add your Streamlit Community Cloud link here after deploying_
+**Live app:** https://yt-engagement-17859.streamlit.app  
+**Repository:** https://github.com/Otabekjumaboyevv/yt-engagement-ml
 
 ## Results (held-out test set: 672 videos from channels never seen in training)
 
