@@ -1,0 +1,4 @@
+model,configurations,best CV PR-AUC,± std,train PR-AUC,minutes,best hyperparameters
+Logistic Regression,30,0.33608339953918315,0.03548104609682364,0.46619330101304196,0.634624167283376,"{'C': 100.0, 'class_weight': None, 'l1_ratio': 0.5}"
+Random Forest,54,0.4948177462544897,0.03961553811043494,1.0,2.2296101133028667,"{'class_weight': None, 'max_depth': 16, 'max_features': 'sqrt', 'min_samples_leaf': 1}"
+Gradient Boosting,72,0.5333385064687395,0.07715583101534652,0.9996522342143255,2.000514280796051,"{'class_weight': None, 'l2_regularization': 1.0, 'learning_rate': 0.1, 'max_leaf_nodes': 15, 'min_samples_leaf': 50}"

@@ -1,0 +1,90 @@
+{
+  "final_model": "rf",
+  "best_params": {
+    "logreg": {
+      "clf__C": 100.0,
+      "clf__class_weight": null,
+      "clf__l1_ratio": 0.5
+    },
+    "rf": {
+      "clf__class_weight": null,
+      "clf__max_depth": 16,
+      "clf__max_features": "sqrt",
+      "clf__min_samples_leaf": 1
+    },
+    "hgb": {
+      "clf__class_weight": null,
+      "clf__l2_regularization": 1.0,
+      "clf__learning_rate": 0.1,
+      "clf__max_leaf_nodes": 15,
+      "clf__min_samples_leaf": 50
+    }
+  },
+  "decision_thresholds": {
+    "baseline": 0.2510479739170936,
+    "logreg": 0.21123964709992207,
+    "rf": 0.2361795718662068,
+    "hgb": 0.13470238018822736
+  },
+  "topic_thresholds": {
+    "AI": 0.02914407838349778,
+    "education": 0.03157294816729813,
+    "gaming": 0.03652286806618611,
+    "movies": 0.01455398703844156,
+    "music": 0.016013107607025505,
+    "news": 0.017041516591650062,
+    "sports": 0.022362518726035185,
+    "technology": 0.03823568224870081
+  },
+  "rows": {
+    "raw": 3951,
+    "clean": 3357,
+    "train": 2147,
+    "validation": 538,
+    "test": 672
+  },
+  "cleaning_log": [
+    {
+      "step": "Duplicate video_id",
+      "rows_removed": 0,
+      "rows_left": 3951,
+      "reason": "Same video listed twice"
+    },
+    {
+      "step": "Duplicate upload",
+      "rows_removed": 9,
+      "rows_left": 3942,
+      "reason": "Same title, channel and duration (re-upload)"
+    },
+    {
+      "step": "Hidden view counts",
+      "rows_removed": 17,
+      "rows_left": 3925,
+      "reason": "0 views but likes > views (paid 'YouTube Movies' titles hide view counts)"
+    },
+    {
+      "step": "Zero duration",
+      "rows_removed": 15,
+      "rows_left": 3910,
+      "reason": "Live streams still in progress have no final duration"
+    },
+    {
+      "step": "Fewer than 1,000 views",
+      "rows_removed": 71,
+      "rows_left": 3839,
+      "reason": "Engagement rate is too noisy (one like moves it a lot)"
+    },
+    {
+      "step": "Hidden like counts",
+      "rows_removed": 209,
+      "rows_left": 3630,
+      "reason": "0 likes despite 1,000+ views means the creator hid likes"
+    },
+    {
+      "step": "Younger than 1 day",
+      "rows_removed": 273,
+      "rows_left": 3357,
+      "reason": "Early fans inflate the rate in the first hours"
+    }
+  ]
+}
